@@ -5,9 +5,12 @@ extends Control
 	"mail" : preload("res://Scene/apps/mail.tscn"),
 	"files": preload("res://Scene/apps/files.tscn"),
 	"intranet": preload("res://Scene/apps/intranet.tscn"),
-	"terminal": preload("res://Scene/apps/terminal.tscn")
+	"terminal": preload("res://Scene/apps/terminal.tscn"),
+	"report": preload("res://Scene/apps/report.tscn")
 }
 
+
+@onready var banner_label: Label = $PanelContainer/BannerLabel
 @onready var windows_layer: Control = $WindowsLayer
 
 signal ev204_inspected
@@ -20,6 +23,8 @@ var ev204_seen: bool = false
 func _ready() -> void:
 	for child in windows_layer.get_children():
 		child.queue_free() #clear
+	Gamestate.state_changed.connect(_refresh_banner)
+	_refresh_banner()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -39,9 +44,16 @@ func open_app(app_id: String, title: String, content:String):
 	windows_layer.add_child(win)
 	
 	if app_scenes.has(app_id):
-		var app_instance := (app_scenes[app_id] as PackedScene).instantiate()
+		var scene := app_scenes[app_id] as PackedScene
+		if scene == null:
+			push_error("Scène null pour app_id: " + app_id)
+			return
+		var app_instance := scene.instantiate()
 		if app_instance is TerminalApp:
 			(app_instance as TerminalApp).audit_event_viewed.connect(_on_audit_event_viewed)
+		if win.content == null:
+			push_error("win.content est null sur " + str(win.name))
+			return
 		win.content.add_child(app_instance)
 	else:
 		var label := Label.new()
@@ -66,6 +78,10 @@ func _on_audit_event_viewed(event_id: String) -> void:
 	if event_id == "EV-204" and not ev204_seen:
 		ev204_seen = true
 		ev204_inspected.emit()
+		
+
+func _refresh_banner() -> void:
+	banner_label.text = Gamestate.get_banner_text()
 
 func _on_mail_pressed() -> void:
 	open_app("mail", "Mail", "This is a mail")
@@ -81,3 +97,7 @@ func _on_intranet_pressed() -> void:
 
 func _on_terminal_pressed() -> void:
 	open_app("terminal", "XTerm", "This is Intra")
+
+
+func _on_incident_report_pressed() -> void:
+	open_app("report", "Incident Report", "This is Intra")

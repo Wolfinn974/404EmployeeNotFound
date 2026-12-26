@@ -57,6 +57,25 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="UnlockBox" type="VBoxContainer" parent="HSplitContainer/RightPanel/MarginContainer" unique_id=198413226]
+layout_mode = 2
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/RightPanel/MarginContainer/UnlockBox" unique_id=1076991000]
+layout_mode = 2
+
+[node name="CodeInput" type="LineEdit" parent="HSplitContainer/RightPanel/MarginContainer/UnlockBox/HBoxContainer" unique_id=1237907778]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UnlockButton" type="Button" parent="HSplitContainer/RightPanel/MarginContainer/UnlockBox/HBoxContainer" unique_id=554199722]
+layout_mode = 2
+text = "Unlock
+"
+
+[node name="UnlockFeedback" type="Label" parent="HSplitContainer/RightPanel/MarginContainer/UnlockBox" unique_id=279807613]
+layout_mode = 2
+
 [connection signal="pressed" from="HSplitContainer/LeftPanel/NavBar/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="item_activated" from="HSplitContainer/LeftPanel/EntryList" to="." method="_on_entry_list_item_activated"]
 [connection signal="item_selected" from="HSplitContainer/LeftPanel/EntryList" to="." method="_on_entry_list_item_selected"]

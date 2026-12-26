@@ -83,6 +83,7 @@ func _record_ev204_viewed() -> void:
 	_viewed_events["EV-204"] = true
 	if not already_seen:
 		audit_event_viewed.emit("EV-204")
+		Gamestate.mark_ev204_read()
 
 func has_viewed_ev204() -> bool:
 	return bool(_viewed_events.get("EV-204", false))

@@ -69,3 +69,7 @@ func _on_subject_list_item_selected(index: int) -> void:
 	var msg := str(subject_list.get_item_metadata(index))
 	select_message(msg)
 	
+func _on_game_state_changed() -> void:
+	_refresh_list()
+	if _selected_id != "":
+		select_message(_selected_id)
