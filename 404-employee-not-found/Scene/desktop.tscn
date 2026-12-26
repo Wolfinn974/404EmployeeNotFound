@@ -77,4 +77,5 @@ mouse_filter = 2
 
 [connection signal="pressed" from="Launchers/Mail" to="." method="_on_mail_pressed"]
 [connection signal="pressed" from="Launchers/Files" to="." method="_on_files_pressed"]
+[connection signal="pressed" from="Launchers/Terminal" to="." method="_on_terminal_pressed"]
 [connection signal="pressed" from="Launchers/Intranet" to="." method="_on_intranet_pressed"]

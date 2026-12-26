@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://deps56wfhlo2"]
 
+[ext_resource type="Script" uid="uid://dhbpixr77rhqs" path="res://Scripts/terminal.gd" id="1_a512j"]
+
 [node name="Terminal" type="Control" unique_id=1572947226]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_a512j")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1569328647]
 layout_mode = 1
@@ -25,3 +28,5 @@ size_flags_vertical = 3
 
 [node name="CommandInput" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=2001143914]
 layout_mode = 2
+
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/CommandInput" to="." method="_on_command_input_text_submitted"]

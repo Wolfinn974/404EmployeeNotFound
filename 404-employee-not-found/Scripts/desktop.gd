@@ -4,13 +4,17 @@ extends Control
 @export var app_scenes: Dictionary = {
 	"mail" : preload("res://Scene/apps/mail.tscn"),
 	"files": preload("res://Scene/apps/files.tscn"),
-	"intranet": preload("res://Scene/apps/intranet.tscn")
+	"intranet": preload("res://Scene/apps/intranet.tscn"),
+	"terminal": preload("res://Scene/apps/terminal.tscn")
 }
 
 @onready var windows_layer: Control = $WindowsLayer
 
+signal ev204_inspected
+
 var _windows: Dictionary = {}
 var _open_count := 0
+var ev204_seen: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,11 +40,15 @@ func open_app(app_id: String, title: String, content:String):
 	
 	if app_scenes.has(app_id):
 		var app_instance := (app_scenes[app_id] as PackedScene).instantiate()
+		if app_instance is TerminalApp:
+			(app_instance as TerminalApp).audit_event_viewed.connect(_on_audit_event_viewed)
 		win.content.add_child(app_instance)
 	else:
 		var label := Label.new()
 		label.text = "Content of " + title
 		win.content.add_child(label)
+		
+	
 	
 	var offset := Vector2(36, 36) * (_open_count % 7)
 	_open_count += 1
@@ -53,7 +61,11 @@ func open_app(app_id: String, title: String, content:String):
 func _on_window_removed(app_id: String) -> void:
 	if _windows.get(app_id) == null:
 		_windows.erase(app_id)
-
+		
+func _on_audit_event_viewed(event_id: String) -> void:
+	if event_id == "EV-204" and not ev204_seen:
+		ev204_seen = true
+		ev204_inspected.emit()
 
 func _on_mail_pressed() -> void:
 	open_app("mail", "Mail", "This is a mail")
@@ -65,3 +77,7 @@ func _on_files_pressed() -> void:
 
 func _on_intranet_pressed() -> void:
 	open_app("intranet", "Intranet", "This is Intra")
+
+
+func _on_terminal_pressed() -> void:
+	open_app("terminal", "XTerm", "This is Intra")
