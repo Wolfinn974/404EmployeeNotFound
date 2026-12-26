@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cqeaxg3qxqnpl"]
+
+[ext_resource type="Script" uid="uid://bf6tbm8b1ot2t" path="res://Scripts/files.gd" id="1_0y4dx"]
+
+[node name="Files" type="Control" unique_id=1079142102]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0y4dx")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=386794248]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftPanel" type="VBoxContainer" parent="HSplitContainer" unique_id=243496011]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NavBar" type="HBoxContainer" parent="HSplitContainer/LeftPanel" unique_id=766482928]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="HSplitContainer/LeftPanel/NavBar" unique_id=1011062109]
+layout_mode = 2
+text = "return"
+
+[node name="Path" type="Label" parent="HSplitContainer/LeftPanel/NavBar" unique_id=854859966]
+layout_mode = 2
+
+[node name="EntryList" type="ItemList" parent="HSplitContainer/LeftPanel" unique_id=1809117190]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightPanel" type="PanelContainer" parent="HSplitContainer" unique_id=716836030]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/RightPanel" unique_id=593787100]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/RightPanel/MarginContainer" unique_id=847701003]
+layout_mode = 2
+
+[node name="Filetitle" type="Label" parent="HSplitContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=416293637]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="HSplitContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=1740293212]
+layout_mode = 2
+
+[node name="Content" type="RichTextLabel" parent="HSplitContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=573678781]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="HSplitContainer/LeftPanel/NavBar/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="item_activated" from="HSplitContainer/LeftPanel/EntryList" to="." method="_on_entry_list_item_activated"]
+[connection signal="item_selected" from="HSplitContainer/LeftPanel/EntryList" to="." method="_on_entry_list_item_selected"]

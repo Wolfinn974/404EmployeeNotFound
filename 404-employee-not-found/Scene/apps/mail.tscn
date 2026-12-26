@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dunsu48a8yf5p"]
+
+[ext_resource type="Script" uid="uid://bbvc58sdnic1p" path="res://Scripts/mail.gd" id="1_1038h"]
+
+[node name="Mail" type="Control" unique_id=1163530461]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1038h")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=1781255807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubjectList" type="ItemList" parent="HSplitContainer" unique_id=1142768323]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="HSplitContainer" unique_id=343201029]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/PanelContainer" unique_id=599943098]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/PanelContainer/MarginContainer" unique_id=815325883]
+layout_mode = 2
+
+[node name="SubjectLabel" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=245868922]
+layout_mode = 2
+
+[node name="FromLabel" type="Label" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1826540171]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=250621327]
+layout_mode = 2
+
+[node name="BodyText" type="RichTextLabel" parent="HSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=716786596]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="item_selected" from="HSplitContainer/SubjectList" to="." method="_on_subject_list_item_selected"]

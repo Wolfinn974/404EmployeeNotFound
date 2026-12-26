@@ -4,9 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bpjas66fbjcdv" path="res://Assets/RetroUI/Icon/icon-mail.png" id="1_h8ctf"]
 [ext_resource type="Texture2D" uid="uid://wewhhqjppl5j" path="res://Assets/RetroUI/Icon/icon-folder.png" id="2_1pm7d"]
 [ext_resource type="Texture2D" uid="uid://4drrx8jvlwa7" path="res://Assets/RetroUI/Icon/icon-computer.png" id="3_bmy6f"]
-[ext_resource type="Texture2D" uid="uid://buqhkri2ir62q" path="res://Assets/RetroUI/Icon/icon-file-text.png" id="4_gjwo1"]
+[ext_resource type="Texture2D" uid="uid://y7kr2ybmyjud" path="res://Assets/Internet_White.png" id="5_1pm7d"]
 [ext_resource type="Texture2D" uid="uid://bqsptw4oqfyj1" path="res://Assets/RetroUI/Icon/icon-warning.png" id="5_iwaey"]
-[ext_resource type="PackedScene" uid="uid://nroxxdg3ywe7" path="res://Scene/app_window.tscn" id="6_1pm7d"]
 
 [node name="Desktop" type="Control" unique_id=485630713]
 layout_mode = 3
@@ -28,24 +27,40 @@ color = Color(0, 0.15686275, 0.19215687, 1)
 
 [node name="Launchers" type="VBoxContainer" parent="." unique_id=2145411746]
 layout_mode = 0
-offset_right = 90.0
+offset_right = 77.0
 offset_bottom = 409.0
 
 [node name="Mail" type="Button" parent="Launchers" unique_id=1543901192]
 layout_mode = 2
+text = "Mail"
 icon = ExtResource("1_h8ctf")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
 
 [node name="Files" type="Button" parent="Launchers" unique_id=551598827]
 layout_mode = 2
+text = "Files"
 icon = ExtResource("2_1pm7d")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
 
 [node name="Terminal" type="Button" parent="Launchers" unique_id=790644075]
 layout_mode = 2
+text = "XTerm"
 icon = ExtResource("3_bmy6f")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
 
 [node name="Intranet" type="Button" parent="Launchers" unique_id=1403199460]
 layout_mode = 2
-icon = ExtResource("4_gjwo1")
+text = "Intranet"
+icon = ExtResource("5_1pm7d")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
 
 [node name="IncidentReport" type="Button" parent="Launchers" unique_id=1466198678]
 layout_mode = 2
@@ -60,18 +75,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AppWindow" parent="." unique_id=1654231206 instance=ExtResource("6_1pm7d")]
-layout_mode = 0
-offset_left = 335.0
-offset_top = 140.0
-offset_right = 455.0
-offset_bottom = 167.0
-
-[node name="AppWindow2" parent="." unique_id=1843522951 instance=ExtResource("6_1pm7d")]
-layout_mode = 0
-offset_left = 773.0
-offset_top = 202.0
-offset_right = 893.0
-offset_bottom = 229.0
-
 [connection signal="pressed" from="Launchers/Mail" to="." method="_on_mail_pressed"]
+[connection signal="pressed" from="Launchers/Files" to="." method="_on_files_pressed"]
+[connection signal="pressed" from="Launchers/Intranet" to="." method="_on_intranet_pressed"]

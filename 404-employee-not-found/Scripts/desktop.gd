@@ -1,6 +1,11 @@
 extends Control
 
 @export var app_window:PackedScene =  preload("res://Scene/app_window.tscn")
+@export var app_scenes: Dictionary = {
+	"mail" : preload("res://Scene/apps/mail.tscn"),
+	"files": preload("res://Scene/apps/files.tscn"),
+	"intranet": preload("res://Scene/apps/intranet.tscn")
+}
 
 @onready var windows_layer: Control = $WindowsLayer
 
@@ -29,9 +34,13 @@ func open_app(app_id: String, title: String, content:String):
 	win.window_title = title
 	windows_layer.add_child(win)
 	
-	var label := Label.new()
-	label.text = content if content != "" else ("Content of " + title)
-	win.content.add_child(label)
+	if app_scenes.has(app_id):
+		var app_instance := (app_scenes[app_id] as PackedScene).instantiate()
+		win.content.add_child(app_instance)
+	else:
+		var label := Label.new()
+		label.text = "Content of " + title
+		win.content.add_child(label)
 	
 	var offset := Vector2(36, 36) * (_open_count % 7)
 	_open_count += 1
@@ -48,3 +57,11 @@ func _on_window_removed(app_id: String) -> void:
 
 func _on_mail_pressed() -> void:
 	open_app("mail", "Mail", "This is a mail")
+
+
+func _on_files_pressed() -> void:
+	open_app("files", "Files", "This is Files")
+
+
+func _on_intranet_pressed() -> void:
+	open_app("intranet", "Intranet", "This is Intra")

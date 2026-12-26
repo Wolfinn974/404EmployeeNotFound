@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://deps56wfhlo2"]
+
+[node name="Terminal" type="Control" unique_id=1572947226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1569328647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1829003603]
+layout_mode = 2
+
+[node name="HistoryOutput" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1605132488]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CommandInput" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=2001143914]
+layout_mode = 2

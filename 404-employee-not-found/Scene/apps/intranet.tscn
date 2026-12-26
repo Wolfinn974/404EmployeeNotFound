@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dnd0ql5f34w5n"]
+
+[ext_resource type="Script" uid="uid://clu8rsk04enij" path="res://Scripts/intranet.gd" id="1_u3ych"]
+
+[node name="Intranet" type="Control" unique_id=1249873161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u3ych")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1737288170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2137681792]
+layout_mode = 2
+
+[node name="SearchBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=290798890]
+layout_mode = 2
+
+[node name="SearchInput" type="LineEdit" parent="MarginContainer/VBoxContainer/SearchBar" unique_id=1546019511]
+layout_mode = 2
+
+[node name="SearchButton" type="Button" parent="MarginContainer/VBoxContainer/SearchBar" unique_id=1389827133]
+layout_mode = 2
+text = "Search"
+
+[node name="SearchResultLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=922119555]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1546099564]
+layout_mode = 2
+
+[node name="PostBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1092137369]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Post1Panel" type="PanelContainer" parent="MarginContainer/VBoxContainer/PostBox" unique_id=213462504]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PostPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/PostBox" unique_id=1284290405]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/SearchBar/SearchInput" to="." method="_on_search_input_text_submitted"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SearchBar/SearchButton" to="." method="_on_search_button_pressed"]

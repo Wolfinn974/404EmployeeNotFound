@@ -1,0 +1,76 @@
+{
+  "messages": [
+	{
+	  "id": "ticket_nora",
+	  "subject": "Account access issue",
+	  "from": "Nora Vale <nvale>",
+	  "body": "Hi Support, I joined Records on Monday and I can’t sign in this morning. I can still get into the building. Does that help? — Nora"
+	},
+	{
+	  "id": "badge_pickup",
+	  "subject": "Badge pickup",
+	  "from": "Facilities",
+	  "body": "Nora Vale’s badge is ready at reception. Employee reference: E-117. Please bring the badge slip when collecting it."
+	},
+	{
+	  "id": "records_handover",
+	  "subject": "Records handover",
+	  "from": "Records Desk",
+	  "body": "If Support follows up on E-117, the review note is in Files under Records. The access code is ORCHID14."
+	}
+  ],
+  "files": [
+	{
+	  "id": "file_e103",
+	  "name": "E-103_review.txt",
+	  "path": "Records/E-103_review.txt",
+	  "folder": "Records",
+	  "locked": false,
+	  "summary": "Badge replacement approved. Case closed.",
+	  "body": "Badge replacement approved. Case closed."
+	},
+	{
+	  "id": "file_e117",
+	  "name": "E-117_review.txt",
+	  "path": "Records/E-117_review.txt",
+	  "folder": "Records",
+	  "locked": true,
+	  "summary": "Note protégée du dossier Nora.",
+	  "body": "Event EV-117. Operation: RECONCILE.\nEmployee status changed to “never registered”. The support request was still open.\nThis is the second time I’ve had to write down that she was here."
+	},
+	{
+	  "id": "file_e126",
+	  "name": "E-126_review.txt",
+	  "path": "Records/E-126_review.txt",
+	  "folder": "Records",
+	  "locked": false,
+	  "summary": "Directory display name corrected. Case closed.",
+	  "body": "Directory display name corrected. Case closed."
+	}
+  ],
+  "intranet": {
+	"not_found_text": "404 — Employee not found",
+	"posts": [
+	  {
+		"id": "monday_onboarding",
+		"title": "Monday onboarding",
+		"body": "Monday 14 — Nora Vale — Records — E-117"
+	  },
+	  {
+		"id": "records_desk_assignments",
+		"title": "Records desk assignments",
+		"body": "Records — Desk: Orchid"
+	  }
+	]
+  },
+  "audit_traces": {
+	"EV-117": {
+	  "line": "EV-117 · E-117 · RECONCILE · COMPLETE",
+	  "next_event": "EV-204"
+	},
+	"EV-204": {
+	  "line": "EV-204 · E-204 · RECONCILE · QUEUED",
+	  "next_event": ""
+	}
+  }
+}
