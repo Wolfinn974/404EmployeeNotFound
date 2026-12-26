@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://blldirg0kgbwy"
+path="res://.godot/imported/kibbix-pixel-1x.fnt-aaeeb97f3740da636f326f0313a43fef.fontdata"
+
+[deps]
+
+source_file="res://Assets/RetroUI/Font/kibbix-pixel-1x.fnt"
+dest_files=["res://.godot/imported/kibbix-pixel-1x.fnt-aaeeb97f3740da636f326f0313a43fef.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
